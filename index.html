@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Todo Pollos</title>
-<meta name="description" content="Pollo fresco, empanadas, pizzas y congelados. Mirá el catálogo y armá tu pedido.">
+<meta name="description" content="Pollo fresco y congelados. Elegí tus productos y armá tu pedido.">
 <meta name="theme-color" content="#231F20">
 <meta name="color-scheme" content="only light">
 <meta name="darkreader-lock">
@@ -16,257 +16,311 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Todo Pollos">
 <meta property="og:title" content="Todo Pollos">
-<meta property="og:description" content="Pollo fresco, empanadas, pizzas y congelados. Armá tu pedido.">
+<meta property="og:description" content="Pollo fresco y congelados. Armá tu pedido.">
 <meta property="og:image" content="https://somosingenia.github.io/todopollos-demo/assets/compartir.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --char:#231F20; --char2:#2f2a2b; --bone:#EFEBB0; --paper:#FBF8E6; --wood:#B5683A; --wood-d:#8a4a25; --mute:#6f6a5a;
-  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --char:#231F20; --bone:#EFEBB0; --crema:#FAF7E3; --wood:#B5683A; --wood-d:#8a4a25; --mute:#6b665a; --linea:rgba(35,31,32,.14);
+  --display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;
   --body:'Figtree',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --ease:cubic-bezier(.7,0,.2,1);
   color-scheme:only light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:clip;scroll-padding-top:120px}
-body{margin:0;background:var(--char);color:var(--bone);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:clip;max-width:100vw;-webkit-font-smoothing:antialiased}
+html{overflow-x:clip;scroll-padding-top:90px}
+body{margin:0;background:var(--crema);color:var(--char);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:clip;max-width:100vw;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
-button{font:inherit;cursor:pointer}
+button{font:inherit;cursor:pointer;color:inherit}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--wood);outline-offset:2px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{padding-inline:clamp(16px,4.5vw,64px)}
 
 /* encabezado */
-header.top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px);background:rgba(35,31,32,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(239,235,176,.12)}
-header.top img{height:40px;width:auto}
-.cartbtn{display:flex;align-items:center;gap:10px;background:var(--bone);color:var(--char);border:0;border-radius:999px;padding:10px 18px;font-weight:700}
-.cartbtn b{font-family:var(--display);font-size:20px;line-height:1}
-.cartbtn .n{min-width:24px;height:24px;border-radius:12px;background:var(--wood);color:#fff;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.hd{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;gap:24px;padding:12px clamp(16px,4.5vw,64px);background:var(--char);color:var(--bone);transition:transform .4s var(--ease)}
+.hd.oculto{transform:translateY(-100%)}
+.hd .logo img{height:42px;width:auto}
+.menu{display:flex;gap:4px;margin:0 auto;align-items:center}
+.menu>a,.menu .dd>a{display:block;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:999px;font-size:15px;transition:background .2s}
+.menu a:hover,.menu a.on{background:rgba(239,235,176,.14)}
+.dd{position:relative}
+.dd .sub{position:absolute;top:100%;left:0;min-width:260px;background:var(--crema);color:var(--char);border-radius:14px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s var(--ease)}
+.dd:hover .sub,.dd:focus-within .sub{opacity:1;visibility:visible;transform:none}
+.dd .sub a{display:block;padding:10px 14px;border-radius:8px;text-decoration:none;font-size:15px}
+.dd .sub a:hover{background:var(--bone)}
+.tools{display:flex;gap:8px;align-items:center}
+.ib{background:none;border:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--bone)}
+.ib:hover{background:rgba(239,235,176,.14)}
+.ib svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.cb{position:relative}
+.cb .n{position:absolute;top:2px;right:0;min-width:20px;height:20px;border-radius:10px;background:var(--wood);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.burger{display:none}
+.mm{position:fixed;inset:0;z-index:49;background:var(--char);color:var(--bone);padding:96px clamp(16px,4.5vw,64px) 32px;display:flex;flex-direction:column;gap:2px;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);overflow:auto}
+.mm.on{clip-path:inset(0 0 0 0)}
+.mm a{font-family:var(--display);font-weight:800;font-size:clamp(34px,9vw,56px);line-height:1.1;text-decoration:none;padding:6px 0}
+.mm a small{font-family:var(--body);font-weight:500;font-size:16px;opacity:.6;margin-left:8px}
 
-/* hero */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:clamp(24px,5vw,80px);padding:120px clamp(16px,5vw,72px) 72px;overflow:hidden}
-.hero .marca{position:absolute;right:-8vw;bottom:-10vw;width:min(62vw,820px);opacity:.07;pointer-events:none}
-.hero h1{font-family:var(--display);font-weight:900;font-size:clamp(56px,9.4vw,150px);line-height:.88;letter-spacing:-.01em;margin:0 0 28px}
-.hero h1 span{display:block}
+/* cortina de transición */
+.cur{position:fixed;inset:0;z-index:100;pointer-events:none}
+.cur i{position:absolute;inset:0;transform:translateY(101%)}
+.cur .a{background:var(--wood)}
+.cur .b{background:var(--char)}
+.cur img{position:absolute;left:50%;top:50%;width:88px;transform:translate(-50%,-50%) scale(.8);opacity:0}
+.cur.in i{transform:none;transition:transform .55s var(--ease)}
+.cur.in .b{transition-delay:.12s}
+.cur.in img{opacity:1;transform:translate(-50%,-50%);transition:.45s .35s var(--ease)}
+.cur.out i{transform:translateY(-101%);transition:transform .6s var(--ease)}
+.cur.out .a{transition-delay:.1s}
+.cur.out img{opacity:0;transition:opacity .2s}
+
+main{min-height:100vh;padding-top:66px}
+
+/* revelados */
+.ln{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.ln>span{display:block;transform:translateY(108%);transition:transform .9s var(--ease)}
+.vis .ln>span,.ln.vis>span{transform:none}
+.ln:nth-child(2)>span{transition-delay:.08s}
+.ln:nth-child(3)>span{transition-delay:.16s}
+[data-r]{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+[data-r].vis{opacity:1;transform:none}
+
+/* inicio: hero */
+.hero{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,64px);align-items:center;min-height:calc(100svh - 66px);padding-block:48px 72px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(46px,7.6vw,118px);line-height:.95;letter-spacing:-.03em;margin:0 0 24px}
 .hero h1 .w{color:var(--wood)}
-.hero p{max-width:30rem;font-size:clamp(17px,1.6vw,20px);color:rgba(239,235,176,.82);margin:0 0 32px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:15px 28px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s}
+.hero p{font-size:clamp(17px,1.5vw,20px);max-width:28rem;color:var(--mute);margin:0 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:15px 28px;font-weight:700;text-decoration:none;border:2px solid var(--char);background:none;transition:background .2s,color .2s,transform .15s}
 .btn:active{transform:scale(.97)}
-.btn.p{background:var(--wood);color:#fff}
-.btn.p:hover{background:var(--wood-d)}
-.btn.g{border-color:rgba(239,235,176,.4);color:var(--bone)}
-.btn.g:hover{background:rgba(239,235,176,.1)}
+.btn.p{background:var(--char);color:var(--bone)}
+.btn.p:hover{background:var(--wood);border-color:var(--wood)}
+.btn:not(.p):hover{background:var(--char);color:var(--bone)}
+.stack{position:relative;height:min(62vw,560px);min-height:360px}
+.stack .f{position:absolute;width:min(46%,260px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(35,31,32,.22);will-change:transform;transform:translateY(calc(var(--sy,0) * var(--k) * -1px)) rotate(var(--r))}
+.stack .f img{width:100%;height:100%;object-fit:cover}
+.stack .f img.ph{object-fit:contain;padding:28%;opacity:.25}
+.stack .f span{position:absolute;left:10px;bottom:10px;right:10px;background:var(--char);color:var(--bone);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stack .f:nth-child(1){left:0;top:6%;--k:.05;--r:-5deg}
+.stack .f:nth-child(2){left:30%;top:0;--k:.11;--r:3deg;z-index:2}
+.stack .f:nth-child(3){right:0;top:22%;--k:.08;--r:6deg}
 
-/* ticket de balanza (lo memorable) */
-.slot{position:relative;justify-self:center;width:min(100%,380px);padding-bottom:4px}
-.ticket{background:var(--paper);color:var(--char);font-family:'Courier New',ui-monospace,monospace;padding:26px 24px 34px;position:relative;transform:rotate(1.6deg);box-shadow:0 30px 60px rgba(0,0,0,.45);
-  -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 12px repeat-x;
-  mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/18px 12px repeat-x}
-.ticket.imprime{animation:imprime 2.6s steps(22,end) both}
-@keyframes imprime{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
-.ticket h3{font-family:var(--display);font-size:30px;letter-spacing:.02em;margin:0 0 2px;line-height:1}
-.ticket .sub{font-size:12px;color:var(--mute);margin:0 0 16px}
-.ticket .fila{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed rgba(35,31,32,.35);padding:9px 0;font-size:14px}
-.ticket .total{font-family:var(--display);font-weight:900;font-size:54px;line-height:1;color:var(--wood-d);text-align:right;margin-top:6px}
-.ticket .pie{font-size:11px;color:var(--mute);text-align:center;margin-top:12px}
-
-/* cinta de categorías */
-.cinta{background:var(--wood);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;border-block:1px solid rgba(0,0,0,.2)}
-.cinta div{display:inline-flex;gap:0;animation:cinta 38s linear infinite;will-change:transform}
-.cinta span{font-family:var(--display);font-weight:800;font-size:28px;padding:0 28px;line-height:1}
-.cinta i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--char);align-self:center}
+.cinta{background:var(--wood);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0}
+.cinta div{display:inline-flex;animation:cinta 40s linear infinite}
+.cinta span{font-family:var(--display);font-weight:800;font-size:26px;padding:0 26px;line-height:1;letter-spacing:-.01em}
+.cinta i{width:9px;height:9px;border-radius:50%;background:var(--char);align-self:center}
 @keyframes cinta{to{transform:translateX(-50%)}}
 
-/* catálogo */
-.cat{background:var(--bone);color:var(--char);padding:0 clamp(16px,5vw,72px) 96px}
-.nav{position:sticky;top:64px;z-index:30;margin:0 calc(-1 * clamp(16px,5vw,72px));padding:12px clamp(16px,5vw,72px);background:var(--bone);border-bottom:1px solid rgba(35,31,32,.15);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav a{flex:none;text-decoration:none;font-weight:700;padding:9px 18px;border-radius:999px;border:2px solid var(--char);font-size:15px;transition:background .15s,color .15s}
-.nav a.on,.nav a:hover{background:var(--char);color:var(--bone)}
-.sec{padding-top:72px}
-.sec h2{font-family:var(--display);font-weight:900;font-size:clamp(48px,8vw,112px);line-height:.9;margin:0 0 8px;letter-spacing:-.005em}
-.sec .cnt{margin:0 0 32px;color:var(--mute);font-weight:500}
-.sub h3{font-family:var(--display);font-weight:800;font-size:34px;margin:40px 0 16px;display:flex;align-items:center;gap:14px}
-.sub h3::after{content:"";flex:1;height:2px;background:rgba(35,31,32,.2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
-.card{background:var(--paper);border:1px solid rgba(35,31,32,.14);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
-.card .foto{aspect-ratio:4/3;background:#fff;display:grid;place-items:center;overflow:hidden}
-.card .foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .foto img{transform:scale(1.04)}
-.card .foto img.ph{object-fit:contain;width:46%;height:auto;opacity:.25}
-.card .cuerpo{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h4{margin:0;font-size:18px;line-height:1.25;font-weight:700}
-.card p{margin:0;font-size:14px;color:var(--mute);flex:1}
-.precio{display:flex;align-items:baseline;gap:8px;margin-top:6px}
-.precio b{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;color:var(--wood-d)}
-.precio small{font-size:13px;color:var(--mute)}
-.acc{margin-top:10px;min-height:46px}
-.add{width:100%;background:var(--char);color:var(--bone);border:0;border-radius:999px;padding:12px;font-weight:700;transition:background .15s}
-.add:hover{background:var(--wood-d)}
-.agotado{display:block;text-align:center;padding:12px;border-radius:999px;border:2px dashed rgba(35,31,32,.35);color:var(--mute);font-weight:700}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 28px}
+.sh h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5.4vw,76px);line-height:.98;letter-spacing:-.03em;margin:0}
+.sh a{font-weight:700;white-space:nowrap}
+.sec{padding-block:88px 0}
+
+/* categorías: tiras que se abren */
+.tiles{display:flex;gap:14px;height:min(62vh,520px)}
+.tile{position:relative;flex:1;border-radius:20px;overflow:hidden;background:var(--char);color:var(--bone);text-decoration:none;transition:flex .7s var(--ease);min-width:0;display:flex;align-items:flex-end}
+.tile:hover,.tile:focus-visible{flex:2.4}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;transition:transform .9s var(--ease),opacity .5s}
+.tile img.ph{object-fit:contain;padding:22%;opacity:.12}
+.tile:hover img{transform:scale(1.06);opacity:.85}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(35,31,32,.9))}
+.tile div{position:relative;z-index:1;padding:22px}
+.tile b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,40px);line-height:1;letter-spacing:-.02em}
+.tile small{opacity:.75}
+
+/* tarjetas de producto */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.card{display:flex;flex-direction:column;gap:12px}
+.card .foto{position:relative;aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#fff}
+.card .foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .foto img{transform:scale(1.06)}
+.card .foto img.ph{object-fit:contain;padding:30%;opacity:.2}
+.card .tag{position:absolute;left:10px;top:10px;background:var(--char);color:var(--bone);font-size:12px;font-weight:700;border-radius:999px;padding:5px 11px}
+.card h3{margin:0;font-size:17px;line-height:1.3;font-weight:700}
+.card .d{margin:-6px 0 0;font-size:14px;color:var(--mute)}
+.pr{display:flex;align-items:baseline;gap:8px}
+.pr b{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.02em}
+.pr small{color:var(--mute);font-size:13px}
+.acc{min-height:46px;margin-top:auto}
+.add{width:100%;background:none;border:2px solid var(--char);border-radius:999px;padding:11px;font-weight:700;transition:background .2s,color .2s}
+.add:hover{background:var(--char);color:var(--bone)}
+.agot{display:block;text-align:center;padding:11px;border-radius:999px;border:2px dashed var(--linea);color:var(--mute);font-weight:700}
 .step{display:flex;align-items:center;justify-content:space-between;background:var(--char);color:var(--bone);border-radius:999px;padding:4px}
-.step button{width:40px;height:40px;border-radius:50%;border:0;background:var(--bone);color:var(--char);font-size:22px;font-weight:700;line-height:1}
-.step span{font-weight:700;font-size:16px}
-.estado{padding:80px 0;text-align:center;color:var(--mute)}
-.skel{height:300px;border-radius:6px;background:linear-gradient(100deg,#e6e1a6 30%,#f4f0c0 50%,#e6e1a6 70%);background-size:200% 100%;animation:sk 1.2s linear infinite}
-@keyframes sk{to{background-position:-200% 0}}
+.step button{width:38px;height:38px;border-radius:50%;border:0;background:var(--bone);color:var(--char);font-size:22px;font-weight:700;line-height:1}
+.step span{font-weight:700}
+
+/* band promo */
+.promo{margin-top:96px;background:var(--char);color:var(--bone);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,56px);padding-block:clamp(32px,5vw,64px)}
+.promo h2{font-family:var(--display);font-weight:800;font-size:clamp(36px,5vw,72px);line-height:.98;letter-spacing:-.03em;margin:0 0 18px}
+.promo p{color:rgba(239,235,176,.75);max-width:26rem;margin:0 0 26px}
+.promo .btn{border-color:var(--bone);color:var(--bone)}
+.promo .btn:hover{background:var(--bone);color:var(--char)}
+.promo .im{border-radius:20px;overflow:hidden;aspect-ratio:4/3;background:var(--wood)}
+.promo .im img{width:100%;height:100%;object-fit:cover}
+
+/* páginas internas */
+.ph1{padding-block:56px 8px}
+.ph1 h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,8vw,120px);line-height:.95;letter-spacing:-.035em;margin:0}
+.ph1 p{color:var(--mute);max-width:36rem;margin:14px 0 0}
+.tools2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:32px 0 28px}
+.chip{border:2px solid var(--char);background:none;border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;text-decoration:none;transition:background .2s,color .2s}
+.chip.on,.chip:hover{background:var(--char);color:var(--bone)}
+.tools2 select{font:inherit;font-weight:700;border:2px solid var(--char);border-radius:999px;padding:8px 14px;background:var(--crema);margin-left:auto}
+.vacio{padding:72px 0;text-align:center;color:var(--mute)}
+.form{display:grid;gap:14px;max-width:560px;margin-top:32px}
+.form input,.form textarea{width:100%;font:inherit;font-size:16px;padding:14px 16px;border:2px solid var(--linea);border-radius:12px;background:#fff;color:var(--char)}
+.form textarea{min-height:140px;resize:vertical}
+.cont{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);padding-bottom:24px}
+.cont .datos{padding-top:32px;display:grid;gap:18px;align-content:start}
+.cont .datos a{font-family:var(--display);font-weight:800;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;text-decoration:none}
+.cont .datos small{display:block;color:var(--mute);font-weight:500;font-family:var(--body);font-size:14px;letter-spacing:0}
+.promopg img{width:100%;border-radius:20px;margin-top:32px}
 
 /* pie */
-footer{padding:56px clamp(16px,5vw,72px) 40px;display:grid;gap:24px;grid-template-columns:1fr auto;align-items:end}
-footer img{height:64px;width:auto;margin-bottom:12px}
-footer p{margin:0;color:rgba(239,235,176,.7);max-width:26rem}
-footer .l{display:flex;flex-direction:column;gap:8px;text-align:right}
-footer a{color:var(--bone)}
-footer small{grid-column:1/-1;color:rgba(239,235,176,.5);border-top:1px solid rgba(239,235,176,.15);padding-top:20px}
+.ft{margin-top:112px;background:var(--char);color:var(--bone);padding-block:56px 32px}
+.ft .t{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.ft img{height:72px;width:auto;margin-bottom:12px}
+.ft p{margin:0;max-width:22rem;color:rgba(239,235,176,.7)}
+.ft nav{display:flex;flex-direction:column;gap:8px}
+.ft a{text-decoration:none}
+.ft a:hover{text-decoration:underline}
+.ft small{display:block;margin-top:36px;padding-top:20px;border-top:1px solid rgba(239,235,176,.15);color:rgba(239,235,176,.55)}
 
-/* carrito */
-.vel{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s}
+/* carrito y buscador */
+.vel{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:70;opacity:0;pointer-events:none;transition:opacity .3s}
 .vel.on{opacity:1;pointer-events:auto}
-.cart{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:61;background:var(--paper);color:var(--char);transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;visibility:hidden}
+.cart{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);z-index:71;background:var(--crema);transform:translateX(102%);transition:transform .5s var(--ease);display:flex;flex-direction:column;visibility:hidden}
 .cart.on{transform:none;visibility:visible}
-.cart header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:2px dashed rgba(35,31,32,.3)}
-.cart header h2{font-family:var(--display);font-weight:900;font-size:36px;margin:0;line-height:1}
-.cart .x{background:none;border:0;font-size:32px;line-height:1;color:var(--char)}
-.cart .lineas{flex:1;overflow:auto;padding:8px 22px}
-.cart .vacio{padding:48px 0;text-align:center;color:var(--mute)}
-.ln{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px dashed rgba(35,31,32,.25)}
-.ln b{font-weight:700}
-.ln .q{font-size:13px;color:var(--mute)}
-.ln .im{font-family:var(--display);font-weight:800;font-size:24px;text-align:right}
-.ln .step{grid-column:1/-1;max-width:150px;background:transparent;border:2px solid var(--char);color:var(--char)}
-.ln .step button{background:var(--char);color:var(--bone);width:34px;height:34px}
-.cart .pie{padding:16px 22px 22px;border-top:2px dashed rgba(35,31,32,.3);display:grid;gap:10px}
+.cart .h{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--linea)}
+.cart .h h2{font-family:var(--display);font-weight:800;font-size:30px;margin:0;letter-spacing:-.02em}
+.cart .x{background:none;border:0;font-size:32px;line-height:1}
+.cart .ls{flex:1;overflow:auto;padding:6px 22px}
+.cart .v{padding:48px 0;text-align:center;color:var(--mute)}
+.l1{display:grid;grid-template-columns:56px 1fr auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--linea);align-items:center}
+.l1 img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:#fff;grid-row:span 2}
+.l1 img.ph{object-fit:contain;padding:12px;opacity:.25}
+.l1 b{font-weight:700}
+.l1 .q{font-size:13px;color:var(--mute)}
+.l1 .im{font-family:var(--display);font-weight:800;font-size:20px;text-align:right;grid-row:span 2}
+.l1 .step{grid-column:2/4;max-width:140px;background:none;border:2px solid var(--char);color:var(--char)}
+.l1 .step button{background:var(--char);color:var(--bone);width:32px;height:32px;font-size:18px}
+.cart .pie{padding:16px 22px 22px;border-top:1px solid var(--linea);display:grid;gap:10px}
 .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}
-.tot b{font-family:var(--display);font-weight:900;font-size:44px;color:var(--wood-d);line-height:1}
-.cart input[type=text],.cart textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid rgba(35,31,32,.3);border-radius:8px;background:#fff;color:var(--char)}
-.cart .mod{display:flex;gap:8px}
-.cart .mod label{flex:1;text-align:center;border:2px solid var(--char);border-radius:999px;padding:10px;font-weight:700;cursor:pointer}
-.cart .mod input{position:absolute;opacity:0}
-.cart .mod input:checked+span{background:var(--char);color:var(--bone)}
-.cart .mod label{padding:0}
-.cart .mod span{display:block;padding:10px;border-radius:999px}
-.cart .nota{font-size:13px;color:var(--mute);margin:0}
+.tot b{font-family:var(--display);font-weight:800;font-size:38px;letter-spacing:-.02em}
+.cart input[type=text]{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:2px solid var(--linea);border-radius:10px;background:#fff;color:var(--char)}
+.mod{display:flex;gap:8px}
+.mod label{flex:1;text-align:center;cursor:pointer}
+.mod input{position:absolute;opacity:0}
+.mod span{display:block;padding:10px;border-radius:999px;border:2px solid var(--char);font-weight:700}
+.mod input:checked+span{background:var(--char);color:var(--bone)}
+.nota{font-size:13px;color:var(--mute);margin:0}
 .send{background:#1f8f4e;color:#fff;border:0;border-radius:999px;padding:16px;font-weight:700;font-size:17px}
-.send:disabled{opacity:.45;cursor:not-allowed}
+.send:disabled{opacity:.4;cursor:not-allowed}
+.sch{position:fixed;inset:0;z-index:72;background:var(--crema);padding:24px clamp(16px,4.5vw,64px);overflow:auto;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);visibility:hidden}
+.sch.on{clip-path:inset(0);visibility:visible}
+.sch .r{display:flex;gap:12px;align-items:center;margin-bottom:28px}
+.sch input{flex:1;font:inherit;font-family:var(--display);font-weight:800;font-size:clamp(28px,5vw,56px);letter-spacing:-.02em;border:0;border-bottom:3px solid var(--char);background:none;padding:8px 0;color:var(--char);min-width:0}
+.sch input:focus{outline:none}
+.sch .x{background:none;border:0;font-size:36px;line-height:1}
 
-@media (max-width:860px){
-  .hero{grid-template-columns:1fr;padding-top:104px;gap:36px}
-  .slot{width:min(100%,340px)}
-  footer{grid-template-columns:1fr}footer .l{text-align:left}
+@media (max-width:900px){
+  .menu{display:none}.burger{display:grid}.hd{justify-content:space-between}.tools{margin-left:auto}
+  .hero{grid-template-columns:1fr;padding-block:32px 56px}
+  .stack{height:420px}
+  .tiles{flex-direction:column;height:auto}
+  .tile{flex:none;height:170px}.tile:hover{flex:none}
+  .promo,.cont{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr);gap:16px}
+  .card h3{font-size:15px}.pr b{font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
   .cinta div{animation:none}
-  .ticket.imprime{animation:none}
-  .skel{animation:none}
-  .card .foto img,.cart,.vel{transition:none}
+  .ln>span,[data-r]{transition:none;transform:none;opacity:1}
+  .cur{display:none}
+  .stack .f{transform:rotate(var(--r))}
 }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <a href="#inicio" aria-label="Todo Pollos, inicio"><img src="assets/logo-blanco.png" alt="Todo Pollos"></a>
-  <button class="cartbtn" id="abrir" aria-label="Abrir tu pedido"><span>Tu pedido</span><span class="n" id="cn">0</span></button>
+<header class="hd" id="hd">
+  <a class="logo" href="#/" aria-label="Todo Pollos, inicio"><img src="assets/logo-blanco.png" alt="Todo Pollos"></a>
+  <nav class="menu" id="menu" aria-label="Principal"></nav>
+  <div class="tools">
+    <button class="ib" id="bus" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button class="ib cb" id="abrir" aria-label="Abrir el carrito"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="n" id="cn">0</span></button>
+    <button class="ib burger" id="burger" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
 </header>
+<div class="mm" id="mm"></div>
 
-<main id="inicio">
-<section class="hero">
-  <img class="marca" src="assets/logo-blanco.png" alt="" aria-hidden="true">
-  <div>
-    <h1><span>Todo para</span><span>tu mesa,</span><span class="w">pesado al momento.</span></h1>
-    <p>Pollo fresco, empanadas, pizzas y congelados. Elegí lo que necesitás, cuánto querés llevar y mandá el pedido por WhatsApp.</p>
-    <div class="cta">
-      <a class="btn p" href="#catalogo">Ver el catálogo</a>
-      <a class="btn g" href="#" id="wa1">Escribinos por WhatsApp</a>
-    </div>
+<main id="app"></main>
+
+<footer class="ft"><div class="wrap">
+  <div class="t">
+    <div><img src="assets/logo-blanco.png" alt="Todo Pollos"><p>Pollo fresco y congelados · Calisa</p></div>
+    <nav id="fnav"></nav>
+    <nav><a href="#" id="waf">WhatsApp</a><a href="https://instagram.com/todopollos.sf" target="_blank" rel="noopener">Instagram @todopollos.sf</a><a href="panel/">Panel de gestión</a></nav>
   </div>
-  <div class="slot" aria-hidden="true">
-    <div class="ticket" id="tk">
-      <h3 id="tkn">Pollo entero</h3>
-      <p class="sub" id="tks">Pesado en balanza</p>
-      <div class="fila"><span>Peso</span><span id="tkp">1,000 kg</span></div>
-      <div class="fila"><span>Precio</span><span id="tkk">$0</span></div>
-      <div class="total" id="tkt">$0</div>
-      <div class="pie">Gracias por elegirnos</div>
-    </div>
-  </div>
-</section>
+  <small>© 2026 Todo Pollos. Sitio de demostración hecho por iNGENIA: los precios y el stock se actualizan solos desde el panel.</small>
+</div></footer>
 
-<div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
-
-<section class="cat" id="catalogo">
-  <nav class="nav" id="nav" aria-label="Categorías"></nav>
-  <div id="secs"><div class="sec"><div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div></div>
-</section>
-</main>
-
-<footer>
-  <div>
-    <img src="assets/logo-blanco.png" alt="Todo Pollos">
-    <p>Los precios y el stock se actualizan solos desde el panel de gestión del local.</p>
-  </div>
-  <div class="l">
-    <a href="#" id="wa2">WhatsApp</a>
-    <a href="panel/">Panel de gestión</a>
-  </div>
-  <small>Sitio de demostración hecho por iNGENIA.</small>
-</footer>
-
+<div class="cur" id="cur"><i class="a"></i><i class="b"></i><img src="assets/logo-blanco.png" alt=""></div>
 <div class="vel" id="vel"></div>
-<aside class="cart" id="cart" aria-label="Tu pedido" role="dialog" aria-modal="true">
-  <header><h2>Tu pedido</h2><button class="x" id="cerrar" aria-label="Cerrar">&times;</button></header>
-  <div class="lineas" id="lineas"></div>
-  <div class="pie" id="pie">
+<aside class="cart" id="cart" aria-label="Carrito" role="dialog" aria-modal="true">
+  <div class="h"><h2>Tu pedido</h2><button class="x" id="cerrar" aria-label="Cerrar">&times;</button></div>
+  <div class="ls" id="ls"></div>
+  <div class="pie">
     <div class="tot"><span>Total estimado</span><b id="tot">$0</b></div>
     <input type="text" id="nom" placeholder="Tu nombre" autocomplete="name">
     <div class="mod">
-      <label><input type="radio" name="mod" value="retiro" checked><span>Retiro en el local</span></label>
+      <label><input type="radio" name="mod" value="retiro" checked><span>Retiro</span></label>
       <label><input type="radio" name="mod" value="envío"><span>Envío</span></label>
     </div>
     <input type="text" id="dir" placeholder="Dirección de entrega" autocomplete="street-address" hidden>
-    <p class="nota">Los productos por kilo se pesan al preparar el pedido, así que el total final puede variar un poco.</p>
+    <p class="nota">Lo que se vende por kilo se pesa al preparar el pedido, así que el total final puede variar un poco.</p>
     <button class="send" id="enviar" disabled>Enviar pedido por WhatsApp</button>
   </div>
 </aside>
+<div class="sch" id="sch" role="dialog" aria-modal="true" aria-label="Buscar">
+  <div class="r"><input id="q" type="text" placeholder="Buscar productos" autocomplete="off"><button class="x" id="sx" aria-label="Cerrar">&times;</button></div>
+  <div class="grid" id="qr"></div>
+</div>
 
 <script>
 (function(){
 "use strict";
 var PANEL_URL="https://script.google.com/macros/s/AKfycbwhECUbf_OeIAM_4wnCit65y1faNDUYvZgO0FgCjMtuF33D8Pr-Sk1z_ihJ5M7EXW1gBw/exec";
-var WA_DEFAULT="5493425154980";
-var RESPALDO=[{"productoId": "demo-1", "nombre": "Milanesa de pechuga", "categoria": "Pollo fresco", "subcategoria": "", "descripcion": "Precio por kilo.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/milanesadepechuga_e96d5d59-e6c0-4245-b3c1-9452b9a2318f.jpg?v=1789993979", "unidadMedida": "kg", "paso": 0.5, "decimales": 3, "precioBase": 17500.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-2", "nombre": "Filet de pechuga", "categoria": "Pollo fresco", "subcategoria": "", "descripcion": "Precio por kilo.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/filetdepechuga.png?v=1790862287", "unidadMedida": "kg", "paso": 0.5, "decimales": 3, "precioBase": 17500.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-3", "nombre": "Brochetas de pollo", "categoria": "Pollo fresco", "subcategoria": "", "descripcion": "Precio por kilo.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/brochet.png?v=1790685483", "unidadMedida": "kg", "paso": 0.5, "decimales": 3, "precioBase": 21000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-4", "nombre": "Pata muslo", "categoria": "Pollo fresco", "subcategoria": "", "descripcion": "Precio por kilo.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/patamuslo.png?v=1790608299", "unidadMedida": "kg", "paso": 0.5, "decimales": 3, "precioBase": 10500.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-5", "nombre": "Pollo entero Calisa", "categoria": "Pollo fresco", "subcategoria": "", "descripcion": "Precio por kilo.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/pollocalisa.png?v=1790687213", "unidadMedida": "kg", "paso": 0.5, "decimales": 3, "precioBase": 7900.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-6", "nombre": "Empanadas de jamón y queso", "categoria": "Empanadas y pizzas", "subcategoria": "", "descripcion": "Masa artesanal, listas para cocinar.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/empandasjyq.png?v=1790779624", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 14000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-7", "nombre": "Empanadas caseras de carne", "categoria": "Empanadas y pizzas", "subcategoria": "", "descripcion": "Congeladas, para hornear.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/empanadascarne.png?v=1790779347", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 14000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-8", "nombre": "Empanadas Zën de jamón y quesos x 6", "categoria": "Empanadas y pizzas", "subcategoria": "", "descripcion": "Seis empanadas con muzzarella, jamón cocido natural, reggianito y provolone.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/empanadaszenjyq.png?v=1790607178", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 15000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-9", "nombre": "Pizza de masa madre muzza", "categoria": "Empanadas y pizzas", "subcategoria": "", "descripcion": "Masa madre, salsa de tomate y mucha muzzarella.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/pizzamasamadremuzza.png?v=1790800217", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 15000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-10", "nombre": "Pizzeta integral de muzzarella", "categoria": "Empanadas y pizzas", "subcategoria": "", "descripcion": "Harina integral, salsa de tomate y queso.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/pizzetaintegralmuzza.png?v=1790778505", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 8000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-11", "nombre": "Croquetas de espinaca con queso", "categoria": "Congelados", "subcategoria": "Croquetas", "descripcion": "Paquete de 500 g.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/croquetasespinacaconqueso.png?v=1790605519", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 8900.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-12", "nombre": "Croquetas de papa con queso", "categoria": "Congelados", "subcategoria": "Croquetas", "descripcion": "Paquete de 500 g (el peso no figura en la web).", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/croquetasdepapaconquesomex.png?v=1790604975", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 8900.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-13", "nombre": "Papas noisette", "categoria": "Congelados", "subcategoria": "Papas", "descripcion": "Paquete de 500 g.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/papasnoisette.png?v=1790604238", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 9200.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-14", "nombre": "Hamburguesas de pollo y queso", "categoria": "Congelados", "subcategoria": "Hamburguesas", "descripcion": "Pack de 1 kg.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/hamburguesasdepolloyqueso.png?v=1790711611", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 16900.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-15", "nombre": "Nuggets de pollo Calisa 1 kg", "categoria": "Congelados", "subcategoria": "Rebozados", "descripcion": "Pack de 1 kg.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/nuggets.png?v=1790777903", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 16500.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-16", "nombre": "Milanesa de pollo Calisa pack familiar 1 kg", "categoria": "Congelados", "subcategoria": "Rebozados", "descripcion": "Pack familiar de 1 kg.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/milanesasdepollocongeladas.png?v=1790777480", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 16500.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-17", "nombre": "Choclo congelado ConoSud", "categoria": "Congelados", "subcategoria": "Verduras congeladas", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/choclocongelado.png?v=1790860711", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 7000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-18", "nombre": "Frutillas congeladas Cono Sud 1 kg", "categoria": "Congelados", "subcategoria": "Frutas congeladas", "descripcion": "Paquete de 1 kg.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/frutillacongelada.png?v=1790860039", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 10000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-19", "nombre": "Medallones UFF de calabaza y quinoa rellenos de muzzarella 700 g", "categoria": "Congelados", "subcategoria": "Medallones UFF", "descripcion": "Paquete de 700 g.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/medallonesuffdecalabazayquinoa_0116bf51-9a02-4583-8a84-92450336aa82.jpg?v=1793739402", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 14000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-20", "nombre": "Salsa BBQ Choví sabor intenso", "categoria": "Acompañamientos", "subcategoria": "", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/BBQchovi_0708acd4-08fd-4481-bd18-d5879faf4a5c.jpg", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 8560.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-21", "nombre": "Mostaza Heinz importada", "categoria": "Acompañamientos", "subcategoria": "", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/mostazaheinz_3151f857-4edd-4022-9ff9-fb25520c0b1b.jpg", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 11930.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-22", "nombre": "Chimichurri clásico Vanoli 190 g", "categoria": "Acompañamientos", "subcategoria": "", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/chimichurrivanoli.jpg", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 8540.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-23", "nombre": "Aceitunas verdes Cristo de los Cerros", "categoria": "Acompañamientos", "subcategoria": "", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/aceitunasverdes.jpg", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 6760.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-24", "nombre": "Salsa de soja Hinomoto Premium 500 ml", "categoria": "Acompañamientos", "subcategoria": "", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/salsadesojahinomoto.jpg", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 7300.0, "presentaciones": [], "disponible": true, "alALaVenta": true}];
+var WA_DEFAULT="5493425271060";
+var BANNER_PROMO="https://cdn.shopify.com/s/files/1/1015/3325/4003/files/promo_pata_muslo.jpg";
+var DESC={"pollo-fresco":"Pollo fresco de excelente calidad, ideal para preparar tus comidas todos los días."};
+var RESPALDO=[{"productoId": "demo-1", "nombre": "Milanesa de pechuga", "categoria": "Pollo fresco", "subcategoria": "", "descripcion": "Precio por kilo.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/milanesadepechuga_e96d5d59-e6c0-4245-b3c1-9452b9a2318f.jpg?v=1789993979", "unidadMedida": "kg", "paso": 0.5, "decimales": 3, "precioBase": 17500.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-2", "nombre": "Filet de pechuga", "categoria": "Pollo fresco", "subcategoria": "", "descripcion": "Precio por kilo.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/filetdepechuga.png?v=1790862287", "unidadMedida": "kg", "paso": 0.5, "decimales": 3, "precioBase": 17500.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-3", "nombre": "Brochetas de pollo", "categoria": "Pollo fresco", "subcategoria": "", "descripcion": "Precio por kilo.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/brochet.png?v=1790685483", "unidadMedida": "kg", "paso": 0.5, "decimales": 3, "precioBase": 21000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-4", "nombre": "Pata muslo", "categoria": "Pollo fresco", "subcategoria": "", "descripcion": "Precio por kilo.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/patamuslo.png?v=1790608299", "unidadMedida": "kg", "paso": 0.5, "decimales": 3, "precioBase": 10500.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-5", "nombre": "Pollo entero Calisa", "categoria": "Pollo fresco", "subcategoria": "", "descripcion": "Precio por kilo.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/pollocalisa.png?v=1790687213", "unidadMedida": "kg", "paso": 0.5, "decimales": 3, "precioBase": 7900.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-6", "nombre": "Empanadas de jamón y queso", "categoria": "Empanadas y pizzas", "subcategoria": "", "descripcion": "Masa artesanal, listas para cocinar.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/empandasjyq.png?v=1790779624", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 14000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-7", "nombre": "Empanadas caseras de carne", "categoria": "Empanadas y pizzas", "subcategoria": "", "descripcion": "Congeladas, para hornear.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/empanadascarne.png?v=1790779347", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 14000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-8", "nombre": "Empanadas Zën de jamón y quesos x 6", "categoria": "Empanadas y pizzas", "subcategoria": "", "descripcion": "Seis empanadas con muzzarella, jamón cocido natural, reggianito y provolone.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/empanadaszenjyq.png?v=1790607178", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 15000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-9", "nombre": "Pizza de masa madre muzza", "categoria": "Empanadas y pizzas", "subcategoria": "", "descripcion": "Masa madre, salsa de tomate y mucha muzzarella.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/pizzamasamadremuzza.png?v=1790800217", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 15000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-10", "nombre": "Pizzeta integral de muzzarella", "categoria": "Empanadas y pizzas", "subcategoria": "", "descripcion": "Harina integral, salsa de tomate y queso.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/pizzetaintegralmuzza.png?v=1790778505", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 8000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-11", "nombre": "Croquetas de espinaca con queso", "categoria": "Congelados", "subcategoria": "Croquetas", "descripcion": "Paquete de 500 g.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/croquetasespinacaconqueso.png?v=1790605519", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 8900.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-12", "nombre": "Croquetas de papa con queso", "categoria": "Congelados", "subcategoria": "Croquetas", "descripcion": "Paquete de 500 g.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/croquetasdepapaconquesomex.png?v=1790604975", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 8900.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-13", "nombre": "Papas noisette", "categoria": "Congelados", "subcategoria": "Papas", "descripcion": "Paquete de 500 g.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/papasnoisette.png?v=1790604238", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 9200.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-14", "nombre": "Hamburguesas de pollo y queso", "categoria": "Congelados", "subcategoria": "Hamburguesas", "descripcion": "Pack de 1 kg.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/hamburguesasdepolloyqueso.png?v=1790711611", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 16900.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-15", "nombre": "Nuggets de pollo Calisa 1 kg", "categoria": "Congelados", "subcategoria": "Rebozados", "descripcion": "Pack de 1 kg.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/nuggets.png?v=1790777903", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 16500.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-16", "nombre": "Milanesa de pollo Calisa pack familiar 1 kg", "categoria": "Congelados", "subcategoria": "Rebozados", "descripcion": "Pack familiar de 1 kg.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/milanesasdepollocongeladas.png?v=1790777480", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 16500.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-17", "nombre": "Choclo congelado ConoSud", "categoria": "Congelados", "subcategoria": "Verduras congeladas", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/choclocongelado.png?v=1790860711", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 7000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-18", "nombre": "Frutillas congeladas Cono Sud 1 kg", "categoria": "Congelados", "subcategoria": "Frutas congeladas", "descripcion": "Paquete de 1 kg.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/frutillacongelada.png?v=1790860039", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 10000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-19", "nombre": "Medallones UFF de calabaza y quinoa rellenos de muzzarella 700 g", "categoria": "Congelados", "subcategoria": "Medallones UFF", "descripcion": "Paquete de 700 g.", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/medallonesuffdecalabazayquinoa_0116bf51-9a02-4583-8a84-92450336aa82.jpg?v=1793739402", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 14000.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-20", "nombre": "Salsa BBQ Choví sabor intenso", "categoria": "Acompañamientos", "subcategoria": "", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/BBQchovi_0708acd4-08fd-4481-bd18-d5879faf4a5c.jpg", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 8560.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-21", "nombre": "Mostaza Heinz importada", "categoria": "Acompañamientos", "subcategoria": "", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/mostazaheinz_3151f857-4edd-4022-9ff9-fb25520c0b1b.jpg", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 11930.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-22", "nombre": "Chimichurri clásico Vanoli 190 g", "categoria": "Acompañamientos", "subcategoria": "", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/chimichurrivanoli.jpg", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 8540.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-23", "nombre": "Aceitunas verdes Cristo de los Cerros", "categoria": "Acompañamientos", "subcategoria": "", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/aceitunasverdes.jpg", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 6760.0, "presentaciones": [], "disponible": true, "alALaVenta": true}, {"productoId": "demo-24", "nombre": "Salsa de soja Hinomoto Premium 500 ml", "categoria": "Acompañamientos", "subcategoria": "", "descripcion": "", "imagenUrl": "https://cdn.shopify.com/s/files/1/1015/3325/4003/files/salsadesojahinomoto.jpg", "unidadMedida": "u", "paso": 1.0, "decimales": 0, "precioBase": 7300.0, "presentaciones": [], "disponible": true, "alALaVenta": true}];
 
-var $=function(s){return document.querySelector(s)};
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var ars=new Intl.NumberFormat("es-AR",{style:"currency",currency:"ARS",maximumFractionDigits:0});
 var pesos=function(n){return ars.format(Number(n)||0)};
 var fmtQ=function(n){return Number(n).toLocaleString("es-AR",{maximumFractionDigits:3})};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var slug=function(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")};
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-var productos=[],config={},carrito={};
+var productos=[],config={},carrito={},cats=[];
 
 function normalizar(p){
   var pres=Array.isArray(p.presentaciones)?p.presentaciones:[];
   var base=Number(p.precioBase!=null?p.precioBase:p.precio)||0;
   var precios=pres.map(function(x){return Number(x.precio)}).filter(function(n){return n>0});
-  return{
-    id:p.productoId||p.id,nombre:p.nombre,
-    categoria:p.categoria||"Otros",subcategoria:p.subcategoria||"",
+  return{id:p.productoId||p.id,nombre:p.nombre,categoria:p.categoria||"Otros",subcategoria:p.subcategoria||"",
     descripcion:p.descripcion||p.descripcionCorta||"",imagen:p.imagenUrl||"",
-    precio:pres.length&&precios.length?Math.min.apply(null,precios):base,
-    desde:pres.length>0&&precios.length>0,
-    paso:Number(p.paso)||1,decimales:Number(p.decimales)||0,
-    unidad:p.unidadMedida||"u",
-    disponible:p.disponible!==false&&p.estadoStock!=="sin_stock"&&p.alALaVenta!==false
-  };
+    precio:pres.length&&precios.length?Math.min.apply(null,precios):base,desde:pres.length>0&&precios.length>0,
+    paso:Number(p.paso)||1,decimales:Number(p.decimales)||0,unidad:p.unidadMedida||"u",
+    disponible:p.disponible!==false&&p.estadoStock!=="sin_stock"&&p.alALaVenta!==false};
 }
-
 function conTimeout(url,ms){
   var c=("AbortController" in window)?new AbortController():null;
   var t=setTimeout(function(){if(c)c.abort()},ms);
@@ -275,112 +329,202 @@ function conTimeout(url,ms){
 function cargar(){
   return conTimeout(PANEL_URL+"?action=tienda",9000).then(function(d){
     if(!d||!d.ok||!Array.isArray(d.productos)||!d.productos.length)throw new Error("vacío");
-    try{sessionStorage.setItem("tp_cat",JSON.stringify(d))}catch(e){}
+    try{sessionStorage.setItem("tp_cat2",JSON.stringify(d))}catch(e){}
     return d;
   });
 }
-function aplicar(d){
-  productos=d.productos.map(normalizar).filter(function(p){return p.id&&p.nombre});
-  config=d.config||{};
-  dibujar();
-}
-
-/* agrupar: las categorías y subcategorías salen de los productos */
 function agrupar(){
-  var cats=[],idx={};
+  var out=[],idx={};
   productos.forEach(function(p){
-    if(!(p.categoria in idx)){idx[p.categoria]={nombre:p.categoria,subs:[],sidx:{}};cats.push(idx[p.categoria])}
+    if(!(p.categoria in idx)){idx[p.categoria]={nombre:p.categoria,slug:slug(p.categoria),subs:[],sidx:{},items:[]};out.push(idx[p.categoria])}
     var c=idx[p.categoria],k=p.subcategoria||"";
-    if(!(k in c.sidx)){c.sidx[k]={nombre:k,items:[]};c.subs.push(c.sidx[k])}
-    c.sidx[k].items.push(p);
+    c.items.push(p);
+    if(k&&!(k in c.sidx)){c.sidx[k]={nombre:k,slug:slug(k)};c.subs.push(c.sidx[k])}
   });
-  cats.forEach(function(c){c.subs.sort(function(a,b){return (a.nombre===""?-1:0)-(b.nombre===""?-1:0)})});
-  return cats;
+  return out;
 }
+function prod(id){for(var i=0;i<productos.length;i++)if(productos[i].id===id)return productos[i]}
 
+/* tarjetas */
+function stepper(p,q){return '<div class="step"><button data-menos="'+esc(p.id)+'" aria-label="Quitar">&minus;</button><span>'+fmtQ(q)+' '+(p.unidad==="kg"?"kg":"u")+'</span><button data-mas="'+esc(p.id)+'" aria-label="Sumar">+</button></div>'}
+function accion(p){
+  if(!p.disponible)return '<span class="agot">Agotado</span>';
+  var q=carrito[p.id]||0;
+  return q?stepper(p,q):'<button class="add" data-add="'+esc(p.id)+'">Agregar</button>';
+}
+function img(p,cls){return p.imagen?'<img src="'+esc(p.imagen)+'" alt="'+esc(p.nombre)+'" loading="lazy" data-img'+(cls?' class="'+cls+'"':'')+'>':'<img class="ph" src="assets/logo-negro.png" alt="">'}
 function tarjeta(p){
   var u=p.unidad==="kg"?"por kilo":"por unidad";
-  var foto=p.imagen?'<img src="'+esc(p.imagen)+'" alt="'+esc(p.nombre)+'" loading="lazy" data-img>':'<img class="ph" src="assets/logo-negro.png" alt="">';
-  return '<article class="card" data-id="'+esc(p.id)+'"><div class="foto">'+foto+'</div><div class="cuerpo"><h4>'+esc(p.nombre)+'</h4>'+
-    (p.descripcion?'<p>'+esc(p.descripcion)+'</p>':'<p></p>')+
-    '<div class="precio"><b>'+(p.desde?"desde ":"")+pesos(p.precio)+'</b><small>'+u+'</small></div>'+
-    '<div class="acc" data-acc="'+esc(p.id)+'"></div></div></article>';
+  return '<article class="card" data-r><div class="foto">'+img(p)+(p.disponible?'':'<span class="tag">Agotado</span>')+'</div><h3>'+esc(p.nombre)+'</h3>'+
+    (p.descripcion&&p.descripcion!=="Precio por kilo."?'<p class="d">'+esc(p.descripcion)+'</p>':'')+
+    '<div class="pr"><b>'+(p.desde?"desde ":"")+pesos(p.precio)+'</b><small>'+u+'</small></div><div class="acc" data-acc="'+esc(p.id)+'">'+accion(p)+'</div></article>';
 }
-function accion(p){
-  if(!p.disponible)return '<span class="agotado">Sin stock</span>';
-  var q=carrito[p.id]||0;
-  if(!q)return '<button class="add" data-add="'+esc(p.id)+'">Agregar</button>';
-  return stepper(p,q);
-}
-function stepper(p,q){
-  return '<div class="step"><button data-menos="'+esc(p.id)+'" aria-label="Quitar">&minus;</button><span>'+fmtQ(q)+' '+(p.unidad==="kg"?"kg":"u")+'</span><button data-mas="'+esc(p.id)+'" aria-label="Sumar">+</button></div>';
-}
+function arreglarImgs(r){$$("img[data-img]",r).forEach(function(im){im.onerror=function(){im.onerror=null;im.src="assets/logo-negro.png";im.className="ph"}})}
 
-function dibujar(){
-  var cats=agrupar();
-  $("#nav").innerHTML=cats.map(function(c){return '<a href="#c-'+slug(c.nombre)+'" data-cat="c-'+slug(c.nombre)+'">'+esc(c.nombre)+'</a>'}).join("");
-  var html="";
+/* menú y pie dinámicos: salen de las categorías del panel */
+function pintarMenu(){
+  var m='<a href="#/" data-k="inicio">Inicio</a><a href="#/productos" data-k="productos">Todos los productos</a>';
   cats.forEach(function(c){
-    var total=c.subs.reduce(function(a,s){return a+s.items.length},0);
-    html+='<section class="sec" id="c-'+slug(c.nombre)+'"><h2>'+esc(c.nombre)+'</h2><p class="cnt">'+total+(total===1?" producto":" productos")+'</p>';
-    c.subs.forEach(function(s){
-      html+='<div class="sub">'+(s.nombre?'<h3>'+esc(s.nombre)+'</h3>':'')+'<div class="grid">'+s.items.map(tarjeta).join("")+'</div></div>';
-    });
-    html+='</section>';
+    if(c.subs.length){
+      m+='<div class="dd"><a href="#/c/'+c.slug+'" data-k="c/'+c.slug+'">'+esc(c.nombre)+'</a><div class="sub">'+c.subs.map(function(s){return '<a href="#/c/'+c.slug+'/'+s.slug+'">'+esc(s.nombre)+'</a>'}).join("")+'</div></div>';
+    }else m+='<a href="#/c/'+c.slug+'" data-k="c/'+c.slug+'">'+esc(c.nombre)+'</a>';
   });
-  $("#secs").innerHTML=html||'<div class="estado">Todavía no hay productos cargados.</div>';
-  productos.forEach(function(p){var a=document.querySelector('[data-acc="'+CSS.escape(p.id)+'"]');if(a)a.innerHTML=accion(p)});
-  document.querySelectorAll("img[data-img]").forEach(function(im){im.onerror=function(){im.onerror=null;im.src="assets/logo-negro.png";im.className="ph"}});
-  /* cinta */
-  var names=cats.map(function(c){return c.nombre});
-  var una=names.map(function(n){return "<span>"+esc(n)+"</span><i></i>"}).join("");
-  var rep=una;while(rep.length<2400&&names.length)rep+=una;
-  $("#cinta").innerHTML=rep+rep;
-  espiar();
-  pintarCarrito(true);
-  iniciarTicket();
+  m+='<a href="#/promos" data-k="promos">Promos</a><a href="#/contacto" data-k="contacto">Contacto</a>';
+  $("#menu").innerHTML=m;
+  var mm='<a href="#/">Inicio</a><a href="#/productos">Todos los productos</a>'+cats.map(function(c){return '<a href="#/c/'+c.slug+'">'+esc(c.nombre)+'<small>'+c.items.length+'</small></a>'}).join("")+'<a href="#/promos">Promos</a><a href="#/contacto">Contacto</a>';
+  $("#mm").innerHTML=mm;
+  $("#fnav").innerHTML='<a href="#/">Inicio</a><a href="#/productos">Todos los productos</a>'+cats.map(function(c){return '<a href="#/c/'+c.slug+'">'+esc(c.nombre)+'</a>'}).join("")+'<a href="#/promos">Promos</a><a href="#/contacto">Contacto</a>';
+}
+function marcarMenu(k){$$("#menu a[data-k]").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-k")===k)})}
+
+/* páginas */
+var DESTACADOS=["milanesa de pechuga","media pechuga de pollo","pata muslo"];
+function destacados(){
+  var out=[];
+  DESTACADOS.forEach(function(n){var p=productos.filter(function(x){return x.nombre.toLowerCase()===n})[0];if(p)out.push(p)});
+  productos.forEach(function(p){if(out.length<3&&out.indexOf(p)<0&&p.disponible)out.push(p)});
+  return out.slice(0,3);
+}
+function lineas(arr){return arr.map(function(t){return '<span class="ln"><span>'+t+'</span></span>'}).join("")}
+function paginaInicio(){
+  var d=destacados(),h='';
+  h+='<section class="wrap hero"><div><h1 data-split>'+lineas(["Pollo fresco","y congelados,","<span class=\"w\">todos los días.</span>"])+'</h1>'+
+     '<p data-r>Elegí lo que necesitás, cuánto querés llevar y mandá el pedido por WhatsApp. Retirás o te lo llevamos.</p>'+
+     '<div class="btns" data-r><a class="btn p" href="#/productos">Ver los productos</a><a class="btn" href="#/promos">Ver promos</a></div></div>'+
+     '<div class="stack" aria-hidden="true">'+d.map(function(p){return '<div class="f">'+img(p)+'<span>'+esc(p.nombre)+'</span></div>'}).join("")+'</div></section>';
+  var names=cats.map(function(c){return c.nombre}),una=names.map(function(n){return "<span>"+esc(n)+"</span><i></i>"}).join(""),rep=una;
+  while(rep.length<2600&&names.length)rep+=una;
+  h+='<div class="cinta" aria-hidden="true"><div>'+rep+rep+'</div></div>';
+  h+='<section class="wrap sec"><div class="sh"><h2 data-split>'+lineas(["Qué buscás hoy"])+'</h2></div><div class="tiles" data-r>'+
+     cats.map(function(c){var p=c.items.filter(function(x){return x.imagen})[0]||c.items[0];
+       return '<a class="tile" href="#/c/'+c.slug+'">'+img(p)+'<div><b>'+esc(c.nombre)+'</b><small>'+c.items.length+(c.items.length===1?" producto":" productos")+'</small></div></a>'}).join("")+'</div></section>';
+  h+='<section class="wrap sec"><div class="sh"><h2 data-split>'+lineas(["Productos destacados"])+'</h2><a href="#/productos">Ver todos</a></div><div class="grid">'+d.map(tarjeta).join("")+'</div></section>';
+  h+='<section class="wrap promo" style="margin-inline:0"><div data-r><h2>Mirá las promos</h2><p>Ofertas de la semana en pollo y congelados.</p><a class="btn" href="#/promos">Ver promos</a></div><div class="im" data-r><img src="'+BANNER_PROMO+'" alt="Promo" loading="lazy" onerror="this.style.display=\'none\'"></div></section>';
+  return h;
+}
+function encabezado(t,p){return '<section class="wrap ph1"><h1 data-split>'+lineas([t])+'</h1>'+(p?'<p data-r>'+esc(p)+'</p>':'')+'</section>'}
+function listado(items,chips,sel){
+  return '<section class="wrap"><div class="tools2">'+chips+'<select id="ord" aria-label="Ordenar"><option value="rel">Más relevantes</option><option value="az">A-Z</option><option value="menor">Precio: menor a mayor</option><option value="mayor">Precio: mayor a menor</option></select></div><div class="grid" id="lista">'+items.map(tarjeta).join("")+'</div></section>';
+}
+function ordenar(arr,v){
+  var a=arr.slice();
+  if(v==="az")a.sort(function(x,y){return x.nombre.localeCompare(y.nombre,"es")});
+  if(v==="menor")a.sort(function(x,y){return x.precio-y.precio});
+  if(v==="mayor")a.sort(function(x,y){return y.precio-x.precio});
+  return a;
+}
+function paginaProductos(){
+  var chips='<a class="chip on" href="#/productos">Todos</a>'+cats.map(function(c){return '<a class="chip" href="#/c/'+c.slug+'">'+esc(c.nombre)+'</a>'}).join("");
+  return encabezado("Todos los productos",productos.length+" productos")+listado(productos,chips);
+}
+function paginaCategoria(cs,ss){
+  var c=cats.filter(function(x){return x.slug===cs})[0];
+  if(!c)return encabezado("No encontramos esa categoría","Probá desde el menú.")+'<section class="wrap vacio"><a class="btn p" href="#/productos">Ver todos los productos</a></section>';
+  var items=c.items,tit=c.nombre,desc=DESC[c.slug]||"";
+  if(ss){var s=c.subs.filter(function(x){return x.slug===ss})[0];if(s){items=items.filter(function(p){return slug(p.subcategoria)===ss});tit=s.nombre;desc=c.nombre}}
+  var chips=c.subs.length?'<a class="chip'+(ss?'':' on')+'" href="#/c/'+c.slug+'">Todo '+esc(c.nombre)+'</a>'+c.subs.map(function(s){return '<a class="chip'+(s.slug===ss?' on':'')+'" href="#/c/'+c.slug+'/'+s.slug+'">'+esc(s.nombre)+'</a>'}).join(""):'';
+  return encabezado(tit,desc)+listado(items,chips);
+}
+function paginaPromos(){
+  return encabezado("Promos","")+'<section class="wrap promopg"><img src="'+BANNER_PROMO+'" alt="Promo" onerror="this.style.display=\'none\'"><div class="btns" style="margin-top:28px"><a class="btn p" href="#/productos">Ver los productos</a></div></section>';
+}
+function paginaContacto(){
+  return encabezado("Contacto","")+'<section class="wrap cont"><form class="form" id="fc"><input type="text" id="cn1" placeholder="Nombre" autocomplete="name" required><input type="text" id="cn2" placeholder="Teléfono" autocomplete="tel"><textarea id="cn3" placeholder="Escribinos lo que necesitás" required></textarea><button class="btn p" type="submit">Enviar por WhatsApp</button></form>'+
+    '<div class="datos"><div><a href="#" data-wa>WhatsApp</a><small>Te respondemos por ahí</small></div><div><a href="https://instagram.com/todopollos.sf" target="_blank" rel="noopener">@todopollos.sf</a><small>Instagram</small></div></div></section>';
 }
 
-/* scrollspy */
-var obs;
-function espiar(){
-  if(obs)obs.disconnect();
-  if(!("IntersectionObserver" in window))return;
-  obs=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){
-        document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-cat")===e.target.id)});
-        var on=document.querySelector("#nav a.on");if(on&&on.scrollIntoView)on.parentNode.scrollTo({left:on.offsetLeft-16,behavior:"smooth"});
-      }
-    });
-  },{rootMargin:"-30% 0px -60% 0px"});
-  document.querySelectorAll(".sec").forEach(function(s){obs.observe(s)});
+/* router con cortina */
+var actual="",primera=true;
+function ruta(){
+  var h=(location.hash||"#/").replace(/^#/,"")||"/",p=h.split("/").filter(Boolean);
+  if(!p.length)return{k:"inicio",html:paginaInicio};
+  if(p[0]==="productos")return{k:"productos",html:paginaProductos};
+  if(p[0]==="c")return{k:"c/"+(p[1]||""),html:function(){return paginaCategoria(p[1],p[2])}};
+  if(p[0]==="promos")return{k:"promos",html:paginaPromos};
+  if(p[0]==="contacto")return{k:"contacto",html:paginaContacto};
+  return{k:"inicio",html:paginaInicio};
 }
+function pintar(r){
+  $("#app").innerHTML=r.html();
+  marcarMenu(r.k);arreglarImgs($("#app"));engancharPagina();
+  if(r.k==="contacto")$$("[data-wa]").forEach(function(a){a.href=waLink("Hola! Quería consultarles por unos productos.");a.target="_blank";a.rel="noopener"});
+  requestAnimationFrame(function(){requestAnimationFrame(revelar)});
+}
+function irA(){
+  var r=ruta();
+  if(r.k+location.hash===actual&&!primera)return;
+  actual=r.k+location.hash;
+  cerrarMenu();
+  if(primera||reduce){primera=false;pintar(r);window.scrollTo(0,0);return}
+  var c=$("#cur");c.className="cur in";
+  setTimeout(function(){pintar(r);window.scrollTo(0,0);c.className="cur out";setTimeout(function(){c.className="cur"},800)},780);
+}
+function rerender(){var r=ruta();var y=window.scrollY;pintar(r);window.scrollTo(0,y)}
+window.addEventListener("hashchange",irA);
+
+/* revelados al hacer scroll */
+var io;
+function revelar(){
+  if(io)io.disconnect();
+  var els=$$("[data-r],[data-split]");
+  if(!("IntersectionObserver" in window)||reduce){els.forEach(function(e){e.classList.add("vis")});return}
+  io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+  els.forEach(function(e,i){var d=0;io.observe(e)});
+}
+/* parallax del hero + encabezado que se esconde */
+var ly=0,tick=false;
+window.addEventListener("scroll",function(){
+  if(tick)return;tick=true;
+  requestAnimationFrame(function(){
+    var y=window.scrollY;
+    document.documentElement.style.setProperty("--sy",Math.min(y,900));
+    var hd=$("#hd");hd.classList.toggle("oculto",y>200&&y>ly+4&&!$("#mm").classList.contains("on"));
+    if(y<ly-4)hd.classList.remove("oculto");
+    ly=y;tick=false;
+  });
+},{passive:true});
+document.documentElement.style.setProperty("--sy",0);
 
 /* carrito */
-function prod(id){for(var i=0;i<productos.length;i++)if(productos[i].id===id)return productos[i]}
-function redondear(p,n){var d=p.decimales||(p.paso%1?3:0);var f=Math.pow(10,d);return Math.round(n*f)/f}
+function redondear(p,n){var d=p.decimales||(p.paso%1?3:0),f=Math.pow(10,d);return Math.round(n*f)/f}
 function cambiar(id,delta){
   var p=prod(id);if(!p)return;
   var q=redondear(p,(carrito[id]||0)+delta*p.paso);
   if(q<=0)delete carrito[id];else carrito[id]=q;
-  var a=document.querySelector('[data-acc="'+CSS.escape(id)+'"]');if(a)a.innerHTML=accion(p);
-  pintarCarrito(false);
+  $$('[data-acc="'+CSS.escape(id)+'"]').forEach(function(a){a.innerHTML=accion(p)});
+  pintarCarrito();
 }
 function items(){return Object.keys(carrito).map(function(id){return{p:prod(id),q:carrito[id]}}).filter(function(x){return x.p})}
 function total(){return items().reduce(function(a,x){return a+x.p.precio*x.q},0)}
 function pintarCarrito(){
-  var its=items(),n=its.length;
-  $("#cn").textContent=n;
-  $("#tot").textContent=pesos(total());
-  $("#enviar").disabled=!n;
-  $("#lineas").innerHTML=n?its.map(function(x){
-    return '<div class="ln"><div><b>'+esc(x.p.nombre)+'</b><div class="q">'+fmtQ(x.q)+(x.p.unidad==="kg"?" kg":" u")+' x '+pesos(x.p.precio)+'</div></div><div class="im">'+pesos(x.p.precio*x.q)+'</div>'+stepper(x.p,x.q)+'</div>';
-  }).join(""):'<div class="vacio">Todavía no agregaste nada. Elegí productos del catálogo y van a aparecer acá.</div>';
+  var its=items();
+  $("#cn").textContent=its.length;$("#cn").style.display=its.length?"grid":"none";
+  $("#tot").textContent=pesos(total());$("#enviar").disabled=!its.length;
+  $("#ls").innerHTML=its.length?its.map(function(x){
+    return '<div class="l1">'+img(x.p)+'<div><b>'+esc(x.p.nombre)+'</b><div class="q">'+fmtQ(x.q)+(x.p.unidad==="kg"?" kg":" u")+' x '+pesos(x.p.precio)+'</div></div><div class="im">'+pesos(x.p.precio*x.q)+'</div>'+stepper(x.p,x.q)+'</div>';
+  }).join(""):'<div class="v">Tu carrito está vacío. Agregá productos y aparecen acá.</div>';
+  arreglarImgs($("#ls"));
 }
-function abrir(v){$("#cart").classList.toggle("on",v);$("#vel").classList.toggle("on",v);if(v)setTimeout(function(){$("#cerrar").focus()},50)}
-function wa(){return String(config.whatsappNumero||WA_DEFAULT).replace(/\D/g,"")}
-function waLink(texto){return "https://wa.me/"+wa()+(texto?"?text="+encodeURIComponent(texto):"")}
+function abrir(v){$("#cart").classList.toggle("on",v);$("#vel").classList.toggle("on",v);if(v)setTimeout(function(){$("#cerrar").focus()},60)}
+function waNum(){return String(config.whatsappNumero||WA_DEFAULT).replace(/\D/g,"")}
+function waLink(t){return "https://wa.me/"+waNum()+(t?"?text="+encodeURIComponent(t):"")}
+function cerrarMenu(){$("#mm").classList.remove("on")}
+
+function engancharPagina(){
+  var o=$("#ord");
+  if(o)o.onchange=function(){
+    var r=ruta(),base=productos;
+    var p=(location.hash||"").replace(/^#/,"").split("/").filter(Boolean);
+    if(p[0]==="c"){var c=cats.filter(function(x){return x.slug===p[1]})[0];base=c?c.items:[];if(p[2])base=base.filter(function(x){return slug(x.subcategoria)===p[2]})}
+    $("#lista").innerHTML=ordenar(base,o.value).map(tarjeta).join("");
+    arreglarImgs($("#lista"));$$("#lista [data-r]").forEach(function(e){e.classList.add("vis")});
+  };
+  var f=$("#fc");
+  if(f)f.onsubmit=function(e){e.preventDefault();
+    var t="Hola! Soy "+$("#cn1").value.trim()+(($("#cn2").value.trim())?" ("+$("#cn2").value.trim()+")":"")+".\n"+$("#cn3").value.trim();
+    window.open(waLink(t),"_blank","noopener");
+  };
+}
 
 document.addEventListener("click",function(e){
   var t=e.target.closest("[data-add],[data-mas],[data-menos]");
@@ -389,55 +533,52 @@ document.addEventListener("click",function(e){
     else if(t.hasAttribute("data-mas"))cambiar(t.getAttribute("data-mas"),1);
     else cambiar(t.getAttribute("data-menos"),-1);
   }
+  var a=e.target.closest("#mm a,#sch a");if(a)cerrarBuscar();
 });
 $("#abrir").onclick=function(){abrir(true)};
 $("#cerrar").onclick=function(){abrir(false)};
 $("#vel").onclick=function(){abrir(false)};
-document.addEventListener("keydown",function(e){if(e.key==="Escape")abrir(false)});
-document.querySelectorAll('input[name=mod]').forEach(function(r){r.onchange=function(){$("#dir").hidden=(document.querySelector('input[name=mod]:checked').value!=="envío")}});
+$("#burger").onclick=function(){$("#mm").classList.toggle("on")};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){abrir(false);cerrarBuscar();cerrarMenu()}});
+$$('input[name=mod]').forEach(function(r){r.onchange=function(){$("#dir").hidden=(document.querySelector('input[name=mod]:checked').value!=="envío")}});
 $("#enviar").onclick=function(){
   var its=items();if(!its.length)return;
-  var mod=document.querySelector('input[name=mod]:checked').value;
-  var dir=$("#dir").value.trim(),nom=$("#nom").value.trim();
+  var mod=document.querySelector('input[name=mod]:checked').value,dir=$("#dir").value.trim(),nom=$("#nom").value.trim();
   if(mod==="envío"&&!dir){$("#dir").focus();return}
   var t="Hola! Quiero hacer este pedido:\n\n"+its.map(function(x){return "- "+x.p.nombre+": "+fmtQ(x.q)+(x.p.unidad==="kg"?" kg":" u")+" ("+pesos(x.p.precio*x.q)+")"}).join("\n")+
-    "\n\nTotal estimado: "+pesos(total())+"\n"+(mod==="envío"?"Envío a: "+dir:"Retiro en el local")+(nom?"\nNombre: "+nom:"");
+    "\n\nTotal estimado: "+pesos(total())+"\n"+(mod==="envío"?"Envío a: "+dir:"Retiro")+(nom?"\nNombre: "+nom:"");
   window.open(waLink(t),"_blank","noopener");
 };
-function linkWa(){["#wa1","#wa2"].forEach(function(s){var a=$(s);a.href=waLink("Hola! Quería consultarles por unos productos.");a.target="_blank";a.rel="noopener"})}
 
-/* ticket de balanza */
-var tkTimer,tkI=0;
-function iniciarTicket(){
-  clearInterval(tkTimer);
-  var pool=productos.filter(function(p){return p.disponible&&p.precio>0});
-  if(!pool.length)return;
-  pool=pool.filter(function(p){return p.unidad==="kg"}).concat(pool.filter(function(p){return p.unidad!=="kg"}).slice(0,2));
-  var pesosOpc=[0.5,1,1.5,2];
-  function una(){
-    var p=pool[tkI%pool.length],kg=p.unidad==="kg",q=kg?pesosOpc[tkI%pesosOpc.length]:(1+(tkI%3));
-    tkI++;
-    $("#tkn").textContent=p.nombre.length>26?p.nombre.slice(0,25)+"…":p.nombre;
-    $("#tks").textContent=p.categoria+(p.subcategoria?" / "+p.subcategoria:"");
-    $("#tkp").textContent=kg?q.toFixed(3).replace(".",",")+" kg":q+" u";
-    $("#tkk").textContent=pesos(p.precio)+(kg?" /kg":" c/u");
-    $("#tkt").textContent=pesos(p.precio*q);
-    var tk=$("#tk");tk.classList.remove("imprime");void tk.offsetWidth;tk.classList.add("imprime");
-  }
-  una();
-  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)tkTimer=setInterval(una,5200);
+/* buscador */
+function cerrarBuscar(){$("#sch").classList.remove("on")}
+$("#bus").onclick=function(){$("#sch").classList.add("on");setTimeout(function(){$("#q").focus()},300)};
+$("#sx").onclick=cerrarBuscar;
+$("#q").oninput=function(){
+  var v=this.value.trim().toLowerCase();
+  var r=v?productos.filter(function(p){return (p.nombre+" "+p.categoria+" "+p.subcategoria).toLowerCase().indexOf(v)>=0}):[];
+  $("#qr").innerHTML=r.length?r.slice(0,24).map(tarjeta).join(""):(v?'<div class="vacio" style="grid-column:1/-1">No encontramos productos con ese nombre.</div>':'');
+  arreglarImgs($("#qr"));$$("#qr [data-r]").forEach(function(e){e.classList.add("vis")});
+};
+
+/* datos */
+function aplicar(d,rr){
+  productos=d.productos.map(normalizar).filter(function(p){return p.id&&p.nombre});
+  config=d.config||{};cats=agrupar();
+  pintarMenu();pintarCarrito();
+  $("#waf").href=waLink("Hola! Quería consultarles por unos productos.");$("#waf").target="_blank";
+  if(rr)rerender();
 }
-
-/* arranque: primero lo guardado o el respaldo, después lo real */
-linkWa();
-var guardado=null;try{guardado=JSON.parse(sessionStorage.getItem("tp_cat")||"null")}catch(e){}
-aplicar(guardado&&guardado.productos?guardado:{productos:RESPALDO,config:{}});
+var guardado=null;try{guardado=JSON.parse(sessionStorage.getItem("tp_cat2")||"null")}catch(e){}
+aplicar(guardado&&guardado.productos?guardado:{productos:RESPALDO,config:{}},false);
+irA();
+function firma(arr){return JSON.stringify(arr.map(function(p){return[p.id,p.precio,p.disponible,p.categoria,p.subcategoria,p.nombre,p.imagen]}))}
 function refrescar(){cargar().then(function(d){
-  var antes=JSON.stringify(productos.map(function(p){return[p.id,p.precio,p.disponible,p.categoria,p.subcategoria,p.nombre]}));
-  var tmp=d.productos.map(normalizar);
-  var ahora=JSON.stringify(tmp.map(function(p){return[p.id,p.precio,p.disponible,p.categoria,p.subcategoria,p.nombre]}));
-  config=d.config||{};
-  if(antes!==ahora){carrito=Object.keys(carrito).reduce(function(o,k){if(tmp.some(function(p){return p.id===k}))o[k]=carrito[k];return o},{});productos=tmp;dibujar()}
+  var nuevo=d.productos.map(normalizar);
+  if(firma(nuevo)!==firma(productos)){
+    carrito=Object.keys(carrito).reduce(function(o,k){if(nuevo.some(function(p){return p.id===k}))o[k]=carrito[k];return o},{});
+    aplicar(d,true);
+  }else config=d.config||{};
 }).catch(function(){})}
 refrescar();
 document.addEventListener("visibilitychange",function(){if(!document.hidden)refrescar()});
