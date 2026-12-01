@@ -613,7 +613,8 @@ function pmGeom(card){
   var vis=C.bottom>0&&C.top<window.innerHeight&&C.right>0&&C.left<window.innerWidth&&C.width>0;
   function r(n){return Math.round(n*10)/10}
   return{
-    shell:"inset("+r(C.top-W.top)+"px "+r(W.right-C.right)+"px "+r(W.bottom-C.bottom)+"px "+r(C.left-W.left)+"px round "+rad+"px)",
+    shell:"inset("+r(F.top-W.top)+"px "+r(W.right-F.right)+"px "+r(W.bottom-F.bottom)+"px "+r(F.left-W.left)+"px round "+rad+"px)",
+    shellMid:"inset("+r(I.top-W.top)+"px "+r(W.right-I.right)+"px "+r(W.bottom-I.bottom)+"px "+r(I.left-W.left)+"px round "+(W.width<=640?0:22)+"px)",
     shellFull:"inset(0px 0px 0px 0px round "+(W.width<=640?0:22)+"px)",
     img:"translate("+r(F.left-I.left)+"px,"+r(F.top-I.top)+"px) scale("+s+")",
     imgClip:"inset(0px 0px "+r(Math.max(0,I.height-F.height/s))+"px 0px round "+r(rad/s)+"px)",
@@ -643,7 +644,14 @@ function abrirProducto(id,card){
   var p=prod(id);if(!p||pmAbierto)return;
   pmP=p;pmQ=Math.max(p.paso,1);pmAbierto=true;pmCard=card;
   $("#pmi").innerHTML=img(p);arreglarImgs($("#pmi"));
+  var im=$("#pmi img");im.loading="eager";
   pmPintarInfo();
+  var hecho=false;
+  function ir(){if(hecho||!pmAbierto)return;hecho=true;pmMostrar(card)}
+  if(reduce||!card||!im.decode){ir();return}
+  im.decode().then(ir,ir);setTimeout(ir,350);
+}
+function pmMostrar(card){
   pmLimpiar();
   $("#pm").classList.add("on");actualizarLock();
   $("#pmx").focus({preventScroll:true});
@@ -653,7 +661,7 @@ function abrirProducto(id,card){
   pmAnim($("#pmv"),[{opacity:0},{opacity:1}],{duration:D*.8,easing:"ease",fill:"both"});
   if(g.visible){
     card.classList.add("pmoculta");
-    pmAnim($("#pms"),[{clipPath:g.shell},{clipPath:g.shellFull}],o);
+    pmAnim($("#pms"),[{clipPath:g.shell},{clipPath:g.shellMid,offset:.85},{clipPath:g.shellFull}],o);
     pmAnim($("#pmi img"),[{transform:g.img,clipPath:g.imgClip},{transform:"none",clipPath:g.imgFull}],o);
   }else{
     pmAnim($("#pms"),[{opacity:0,transform:"scale(.96)"},{opacity:1,transform:"none"}],o);
@@ -677,7 +685,7 @@ function cerrarProducto(rapido){
   pmAnim($("#pmx"),[{opacity:1},{opacity:0}],{duration:180,fill:"both"});
   if(g&&g.visible){
     card.classList.add("pmoculta");
-    fin.push(pmAnim($("#pms"),[{clipPath:g.shellFull},{clipPath:g.shell}],o));
+    fin.push(pmAnim($("#pms"),[{clipPath:g.shellFull},{clipPath:g.shellMid,offset:.15},{clipPath:g.shell}],o));
     pmAnim($("#pmi img"),[{transform:"none",clipPath:g.imgFull},{transform:g.img,clipPath:g.imgClip}],o);
   }else{
     fin.push(pmAnim($("#pms"),[{opacity:1,transform:"none"},{opacity:0,transform:"scale(.96)"}],o));
