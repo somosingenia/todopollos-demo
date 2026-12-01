@@ -62,10 +62,10 @@ a{color:inherit}
 .cb{position:relative}
 .cb .n{position:absolute;top:2px;right:0;min-width:20px;height:20px;border-radius:10px;background:var(--wood);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
 .burger{display:none}
-.mm{position:fixed;inset:0;z-index:49;background:var(--char);color:var(--bone);padding:96px clamp(16px,4.5vw,64px) 32px;display:flex;flex-direction:column;gap:2px;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);overflow:auto}
+.mm{position:fixed;inset:0;z-index:49;background:var(--char);color:var(--bone);padding:96px clamp(16px,4.5vw,64px) 32px;display:flex;flex-direction:column;gap:0;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--ease);overflow:auto}
 .mm.on{clip-path:inset(0 0 0 0)}
-.mm a{font-family:var(--display);font-weight:800;font-size:clamp(44px,12vw,72px);line-height:1.05;text-decoration:none;padding:6px 0}
-.mm a small{font-family:var(--body);font-weight:500;font-size:16px;opacity:.6;margin-left:8px}
+.mm a{font-family:var(--display);font-weight:600;font-size:clamp(26px,7vw,36px);letter-spacing:.04em;line-height:1.1;text-decoration:none;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.14);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.mm a small{font-family:var(--body);font-weight:500;font-size:14px;letter-spacing:0;opacity:.6;margin-left:0}
 
 /* cortina de transición */
 .cur{position:fixed;inset:0;z-index:100;pointer-events:none}
